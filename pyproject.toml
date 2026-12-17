@@ -1,0 +1,51 @@
+[project]
+name = "ml-production-project"
+version = "0.1.0"
+description = "Breast Cancer Wisconsin classifier: from exploration notebook to a reproducible Python application."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "joblib>=1.4",
+    "pandas>=2.2",
+    "python-dotenv>=1.0",
+    "scikit-learn>=1.5",
+]
+
+[dependency-groups]
+dev = [
+    "black>=26.12.0",
+    "ipykernel>=7.4.0",
+    "nbconvert>=7.18.0",
+    "nbformat>=5.11.1",
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.7",
+]
+
+# ---------------------------------------------------------------- Black ----
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+extend-exclude = "notebooks"
+
+# ----------------------------------------------------------------- Ruff ----
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "T20", # flake8-print: forbid print() — operational events go through logging
+    "ANN", # flake8-annotations: type hints on every function
+]
+ignore = ["E501"]  # line length is Black's job
+
+[tool.ruff.lint.isort]
+known-first-party = ["production_app"]

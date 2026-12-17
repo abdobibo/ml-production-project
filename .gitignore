@@ -1,0 +1,34 @@
+# --- Virtual environment (recreated with `uv sync`) ---
+.venv/
+
+# --- Secrets / local configuration (only .env.example is tracked) ---
+.env
+.env.*
+!.env.example
+
+# --- Python caches ---
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Model artifacts ---
+# The fitted pipeline is a generated binary. It is NOT committed: anyone can
+# recreate it with `uv run python run.py train`. The folder itself is kept.
+models/*
+!models/.gitkeep
+
+# --- Build / packaging ---
+build/
+dist/
+*.egg-info/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
