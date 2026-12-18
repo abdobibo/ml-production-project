@@ -5,10 +5,12 @@ description = "Breast Cancer Wisconsin classifier: from exploration notebook to 
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.168.3",
     "joblib>=1.4",
     "pandas>=2.2",
     "python-dotenv>=1.0",
     "scikit-learn>=1.5",
+    "uvicorn[standard]>=0.58.0",
 ]
 
 [dependency-groups]
